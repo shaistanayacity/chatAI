@@ -61,6 +61,6 @@ Backend tidak menampilkan error ke pengunjung. Ia membalas dengan template ramah
 
 Agar tidak sampai terjadi: nyalakan Auto-reload dan notifikasi saldo rendah di console.anthropic.com → Billing.
 
-## Promo bergulir otomatis (Oktober ke November)
+## Promo bergulir otomatis (per bulan)
 
-Mulai 1 November 2026 pukul 00.00 WIB, backend mengganti nama dan tanggal akhir promo secara otomatis: "Octoboo" menjadi "November", "31 Oktober 2026" menjadi "30 November 2026", dan "Spooky Discount" menjadi "Diskon Spesial". Penggantian ini berlaku di prompt dan di data KB yang diambil, jadi isi KB tidak perlu diubah. Chip "Promo Octoboo" di widget ikut berganti menjadi "Promo November". Aturannya ada di `promoNow` dan `PROMO_SWITCH_AT` pada `api/chat.js`. Kalau isi promo November berbeda dari Oktober, ubah data KB-nya.
+Teks prompt dan data KB masih tertulis "Octoboo" dan "31 Oktober 2026". Backend menggantinya otomatis sesuai tanggal (pukul 00.00 WIB): mulai 1 November menjadi "November" dan "30 November 2026", mulai 1 Desember menjadi "Desember" dan "31 Desember 2026". "Spooky Discount" menjadi "Diskon Spesial". Ini berlaku di prompt dan di data KB yang diambil, jadi isi KB tidak perlu diubah. Chip "Promo ..." di widget ikut berganti. Jadwalnya ada di `PROMO_SCHEDULE` pada `api/chat.js` dan `PROMO_CHIP` pada `widget.js`; untuk bulan berikutnya tambahkan satu baris di kedua tempat itu. Kalau isi promo suatu bulan berbeda, ubah data KB-nya.

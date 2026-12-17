@@ -137,6 +137,12 @@
   }
 `;
 
+  // Nama promo di chip, bergulir per bulan (mulai 00.00 WIB). Samakan dengan PROMO_SCHEDULE di api/chat.js.
+  var PROMO_CHIP = (function () {
+    var now = Date.now(), name = "Octoboo";
+    [[Date.UTC(2026, 9, 31, 17), "November"], [Date.UTC(2026, 10, 30, 17), "Desember"]].forEach(function (p) { if (now >= p[0]) name = p[1]; });
+    return name;
+  })();
   var HTML = `<button id="chat-toggle" aria-label="Buka chat">💬<span id="chat-badge" aria-hidden="true">1</span></button>
 <div id="chat-box" role="dialog" aria-label="Chat Shaistanaya City">
   <div id="chat-head">
@@ -150,7 +156,7 @@
     <div id="hello">
       <div class="chips">
         <button class="chip" type="button">Tipe rumah</button>
-        <button class="chip" type="button">${Date.now() >= Date.UTC(2026, 9, 31, 17, 0, 0) ? "Promo November" : "Promo Octoboo"}</button>
+        <button class="chip" type="button">Promo ${PROMO_CHIP}</button>
         <button class="chip" type="button">Lokasi &amp; akses</button>
         <button class="chip" type="button">Bisa KPR?</button>
         <button class="chip" type="button">Jadwalkan survey</button>
