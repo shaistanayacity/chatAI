@@ -37,14 +37,20 @@ const LIMIT_GLOBAL_PER_DAY = 3000; // pengaman total biaya per hari
 const WEB_LIMIT_PER_IP_DAY = Number(process.env.WEB_LIMIT_PER_IP_DAY) || 5;
 const WEB_LIMIT_GLOBAL_DAY = Number(process.env.WEB_LIMIT_GLOBAL_DAY) || 10;
 
-// Promo bergulir otomatis: mulai 1 November 2026 pukul 00.00 WIB, nama dan tanggal akhir promo di prompt
-// dan data KB (yang masih tertulis Octoboo, 31 Oktober 2026) diganti ke Promo November. Isi promo sama.
-const PROMO_SWITCH_AT = Date.UTC(2026, 9, 31, 17, 0, 0); // 1 Nov 2026 00.00 WIB
+// Promo bergulir otomatis per bulan. Teks prompt dan data KB masih tertulis "Octoboo" dan "31 Oktober 2026";
+// mulai tanggal tiap baris (pukul 00.00 WIB) nama dan tanggal akhirnya diganti. Isi promo sama.
+// Bulan berikutnya: tambahkan satu baris di sini (dan di PROMO_CHIP pada widget.js).
+const PROMO_SCHEDULE = [
+  { from: Date.UTC(2026, 9, 31, 17, 0, 0), name: "November", end: "30 November 2026" }, // 1 Nov 2026
+  { from: Date.UTC(2026, 10, 30, 17, 0, 0), name: "Desember", end: "31 Desember 2026" }, // 1 Des 2026
+];
 function promoNow(text) {
-  if (Date.now() < PROMO_SWITCH_AT) return text;
+  const now = Date.now();
+  const cur = PROMO_SCHEDULE.filter((p) => now >= p.from).pop();
+  if (!cur) return text;
   return text
-    .replace(/Octoboo/g, "November")
-    .replace(/31 Oktober 2026/g, "30 November 2026")
+    .replace(/Octoboo/g, cur.name)
+    .replace(/31 Oktober 2026/g, cur.end)
     .replace(/Spooky Discount/g, "Diskon Spesial");
 }
 
@@ -319,7 +325,7 @@ const FALLBACK_TOPICS = [
   ["kpr", /kpr|cicil|angsur|bunga|tenor|bank|dp\b/],
   ["harga", /harga|berapa|pricelist|price list|ratecard|rate card|biaya|nego|diskon/],
   ["unit", /unit|stok|stock|ready|indent|tersedia|kapan jadi|serah terima/],
-  ["promo", /promo|diskon|hadiah|gratis|octoboo|november/],
+  ["promo", /promo|diskon|hadiah|gratis|octoboo|november|desember/],
   ["legalitas", /sertifikat|shm|shgb|hgb|legal|imb|pbg|izin/],
   ["orang", /admin|marketing|orang|telepon|telpon|hubungi|komplain/],
 ];
